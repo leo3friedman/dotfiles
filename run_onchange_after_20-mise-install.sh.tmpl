@@ -1,0 +1,5 @@
+#!/bin/sh
+# Re-runs whenever ~/.config/mise/config.toml changes.
+# config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -eu
+cd "$HOME" && "$HOME/.local/bin/mise" install
