@@ -8,8 +8,9 @@ Managed with [chezmoi](https://chezmoi.io). Runtimes and CLI tools come from [mi
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply <github-user>
 ```
 
-This installs apt packages, mise, every tool in `~/.config/mise/config.toml`
-(Node, Python, uv, Codex, chezmoi), and places the dotfiles. Open a new shell afterwards.
+This installs apt packages, Docker, Claude Code, mise, every tool in `~/.config/mise/config.toml`
+(Node, Python, uv, Codex, chezmoi), a headless Chromium (Playwright MCP
+in Docker, wired into Claude Code and Codex), and places the dotfiles. Open a new shell afterwards.
 
 Not included (set up by hand on each machine): SSH keys, `gh auth login`,
 `claude` login, `codex` login, rclone config.
