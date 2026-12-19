@@ -2,6 +2,8 @@ Use as few words as possible while still being helpful. Leave optional details f
 
 Keep notes concise. Cut filler and use only formatting that improves clarity.
 
+Use emojis only when explicitly asked.
+
 In replies and notes, always link referenced files, notes, tools and resources so I can Command-click them.
 
 Assume `AGENTS.md` means the [global file](/root/.codex/AGENTS.md) unless I specify another one.
