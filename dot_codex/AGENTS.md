@@ -8,6 +8,8 @@ In replies and notes, always link referenced files, notes, tools and resources s
 
 Assume `AGENTS.md` means the [global file](/root/.codex/AGENTS.md) unless I specify another one.
 
+Edit the [global file](/root/.codex/AGENTS.md) first. After every change, copy it to [`dot_codex/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_codex/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
+
 ## Git repos
 
 - For agentic development in a git repo, use git worktrees. First run `git worktree list`. Create a separate worktree and branch from the default branch for each independent task; reuse your own worktree when continuing the same task.
