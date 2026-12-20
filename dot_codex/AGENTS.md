@@ -2,9 +2,13 @@ Use as few words as possible while still being helpful. Leave optional details f
 
 Keep notes concise. Cut filler and use only formatting that improves clarity.
 
+Use emojis only when explicitly asked.
+
 In replies and notes, always link referenced files, notes, tools and resources so I can Command-click them.
 
 Assume `AGENTS.md` means the [global file](/root/.codex/AGENTS.md) unless I specify another one.
+
+Edit the [global file](/root/.codex/AGENTS.md) first. After every change, copy it to [`dot_codex/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_codex/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
 
 ## Git repos
 
@@ -16,6 +20,7 @@ Assume `AGENTS.md` means the [global file](/root/.codex/AGENTS.md) unless I spec
 ## Tests
 
 - Use test-driven development when possible: first write a test that shows the bug or the new behavior, run it and see it fail, then make it pass.
+- Keep tests small, readable, and focused on one behavior each. Test public interfaces directly, and keep backend- or implementation-specific tests separate from general contract tests.
 
 ## Docs
 
