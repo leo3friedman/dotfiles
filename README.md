@@ -5,7 +5,7 @@ Managed with [chezmoi](https://chezmoi.io). Runtimes and CLI tools come from [mi
 ## New machine
 
 ```sh
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply <github-user>
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply leo3friedman
 ```
 
 This installs apt packages, Docker, mise, every tool in `~/.config/mise/config.toml`
