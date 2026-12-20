@@ -1,6 +1,6 @@
 [tools]
 node = "lts"
-python = "3.12"
+python = "latest"
 uv = "latest"
 "npm:@openai/codex" = "latest"
 chezmoi = "latest"
