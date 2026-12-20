@@ -1,13 +1,24 @@
 #!/bin/sh
-# Headless Chromium MCP server (Playwright) in Docker, for Claude Code.
+# Headless Chromium MCP server (Playwright) for coding agents.
+# Output (screenshots, snapshots, console logs) lands in ~/.playwright-mcp.
+OUT="$HOME/.playwright-mcp"
+mkdir -p "$OUT"
+
+if [ "$(uname -s)" = Darwin ]; then
+  # macOS: run natively with the installed Google Chrome (no Docker needed).
+  exec "$HOME/.local/share/mise/shims/npx" -y @playwright/mcp@latest \
+    --headless --isolated \
+    --output-dir "$OUT" --file-paths absolute \
+    --allow-unrestricted-file-access "$@"
+fi
+
+# Linux: run in Docker.
 # - host network: can reach dev servers on localhost
-# - /root mounted read-only: file:///root/... pages work
-# - screenshots/snapshots/console logs land in /root/.playwright-mcp
-mkdir -p /root/.playwright-mcp
+# - $HOME mounted read-only: file://$HOME/... pages work
 exec docker run -i --rm --init --network host --ipc host --user root \
   --tmpfs /tmp -e HOME=/tmp/home \
-  -v /root:/root:ro -v /root/.playwright-mcp:/root/.playwright-mcp \
+  -v "$HOME:$HOME:ro" -v "$OUT:$OUT" \
   mcr.microsoft.com/playwright/mcp \
   --headless --browser chromium --no-sandbox --isolated \
-  --output-dir /root/.playwright-mcp --file-paths absolute \
+  --output-dir "$OUT" --file-paths absolute \
   --allow-unrestricted-file-access "$@"

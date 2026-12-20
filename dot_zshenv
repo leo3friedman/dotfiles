@@ -1,0 +1,2 @@
+# Every zsh, interactive or not (SSH commands, agents): tools without a prompt.
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"

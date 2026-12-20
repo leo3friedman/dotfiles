@@ -1,8 +1,10 @@
 #!/bin/sh
-# Headless Chromium for agents: pull the image, register it with Claude Code.
+# Headless Chromium for agents: pull the image (Linux), register it with Claude Code.
 # wrapper hash: {{ include "dot_local/bin/executable_playwright-mcp" | sha256sum }}
 set -eu
-docker pull -q mcr.microsoft.com/playwright/mcp >/dev/null
+if [ "$(uname -s)" = Linux ]; then
+  docker pull -q mcr.microsoft.com/playwright/mcp >/dev/null
+fi
 CLAUDE="$HOME/.local/share/mise/shims/claude"  # installed by mise
 if [ -x "$CLAUDE" ] && ! "$CLAUDE" mcp get playwright >/dev/null 2>&1; then
   "$CLAUDE" mcp add --scope user playwright -- "$HOME/.local/bin/playwright-mcp"
