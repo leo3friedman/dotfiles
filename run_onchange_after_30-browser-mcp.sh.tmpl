@@ -1,9 +1,14 @@
 #!/bin/sh
-# Headless Chromium for agents: pull the image, register it with Claude Code.
+# Headless Chromium for agents: pull the image, register it with Claude Code and
+# Antigravity CLI (agy). Codex gets it from ~/.codex/config.toml.
 # wrapper hash: {{ include "dot_local/bin/executable_playwright-mcp" | sha256sum }}
 set -eu
 docker pull -q mcr.microsoft.com/playwright/mcp >/dev/null
 CLAUDE="$HOME/.local/share/mise/shims/claude"  # installed by mise
 if [ -x "$CLAUDE" ] && ! "$CLAUDE" mcp get playwright >/dev/null 2>&1; then
   "$CLAUDE" mcp add --scope user playwright -- "$HOME/.local/bin/playwright-mcp"
+fi
+AGY="$HOME/.local/share/mise/shims/agy"  # installed by mise; "add" also updates
+if [ -x "$AGY" ]; then
+  "$AGY" mcp add playwright "$HOME/.local/bin/playwright-mcp" >/dev/null
 fi
