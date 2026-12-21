@@ -11,13 +11,13 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /tmp init --apply leo3friedman
 This installs apt packages, Docker, mise, every tool in `~/.config/mise/config.toml`
 (Node, Python, uv, Codex, chezmoi, Claude Code), a headless Chromium (Playwright MCP
 in Docker, wired into Claude Code and Codex), and places the dotfiles. The bootstrap
-chezmoi goes to `/tmp`; the one you keep comes from mise.
+chezmoi goes to `/tmp`, the permanent one comes from mise.
 
 Then, by hand:
 
-1. Log out and back in, so the `docker` group and PATH take effect.
-2. Join the tailnet: `sudo tailscale up --ssh`
-3. Add the public keys you log in with to `~/.ssh/authorized_keys`.
+1. Add the public ssh keys to `~/.ssh/authorized_keys`.
+2. Close connection and ssh back in, so PATH takes effect.
+3. Join the tailnet: `sudo tailscale up --ssh`
 4. Log in to GitHub: `gh auth login`
 5. Log in to the agents: `claude`, `codex login`, `agy`
 
