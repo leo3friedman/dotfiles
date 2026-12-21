@@ -1,6 +1,0 @@
-{{ $old := joinPath .chezmoi.destDir ".gemini/config/AGENTS.md" }}
-{{ with lstat $old }}
-{{ if and (eq .type "symlink") (eq (output "readlink" $old) "../../.agents/AGENTS.md\n") }}
-.gemini/config/AGENTS.md
-{{ end }}
-{{ end }}
