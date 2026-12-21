@@ -1,13 +1,15 @@
 #!/bin/sh
 # Headless Chromium MCP server (Playwright) in Docker, for Claude Code.
+# - runs as the calling user, not root
 # - host network: can reach dev servers on localhost
-# - /root mounted read-only: file:///root/... pages work
-# - screenshots/snapshots/console logs land in /root/.playwright-mcp
-mkdir -p /root/.playwright-mcp
-exec docker run -i --rm --init --network host --ipc host --user root \
+# - $HOME mounted read-only: file://$HOME/... pages work
+# - screenshots/snapshots/console logs land in $HOME/.playwright-mcp
+OUT="$HOME/.playwright-mcp"
+mkdir -p "$OUT"
+exec docker run -i --rm --init --network host --ipc host --user "$(id -u):$(id -g)" \
   --tmpfs /tmp -e HOME=/tmp/home \
-  -v /root:/root:ro -v /root/.playwright-mcp:/root/.playwright-mcp \
+  -v "$HOME:$HOME:ro" -v "$OUT:$OUT" \
   mcr.microsoft.com/playwright/mcp \
   --headless --browser chromium --no-sandbox --isolated \
-  --output-dir /root/.playwright-mcp --file-paths absolute \
+  --output-dir "$OUT" --file-paths absolute \
   --allow-unrestricted-file-access "$@"
