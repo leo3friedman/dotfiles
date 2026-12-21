@@ -5,15 +5,21 @@ Managed with [chezmoi](https://chezmoi.io). Runtimes and CLI tools come from [mi
 ## New machine
 
 ```sh
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply leo3friedman
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /tmp init --apply leo3friedman
 ```
 
 This installs apt packages, Docker, mise, every tool in `~/.config/mise/config.toml`
 (Node, Python, uv, Codex, chezmoi, Claude Code), a headless Chromium (Playwright MCP
-in Docker, wired into Claude Code and Codex), and places the dotfiles. Open a new shell afterwards.
+in Docker, wired into Claude Code and Codex), and places the dotfiles. The bootstrap
+chezmoi goes to `/tmp`; the one you keep comes from mise.
 
-Not included (set up by hand on each machine): SSH keys, `gh auth login`,
-`claude` login, `codex` login, rclone config.
+Then, by hand:
+
+1. Log out and back in, so the `docker` group and PATH take effect.
+2. Join the tailnet: `sudo tailscale up --ssh`
+3. Add the public keys you log in with to `~/.ssh/authorized_keys`.
+4. Log in to GitHub: `gh auth login`
+5. Log in to the agents: `claude`, `codex login`, `agy`
 
 ## Day to day
 
