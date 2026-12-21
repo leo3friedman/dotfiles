@@ -8,9 +8,7 @@ Managed with [chezmoi](https://chezmoi.io). Runtimes and CLI tools come from [mi
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /tmp init --apply leo3friedman
 ```
 
-This installs apt packages, Docker, mise, every tool in `~/.config/mise/config.toml`
-(Node, Python, uv, Codex, chezmoi, Claude Code), a headless Chromium (Playwright MCP
-in Docker, wired into Claude Code and Codex), and places the dotfiles. The bootstrap
+This installs apt packages, Docker, mise, every tool in `~/.config/mise/config.toml`, and places the dotfiles. The bootstrap
 chezmoi goes to `/tmp`, the permanent one comes from mise.
 
 Then, by hand:
