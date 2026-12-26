@@ -15,7 +15,7 @@ Then, by hand:
 
 1. Add the public ssh keys to `~/.ssh/authorized_keys`.
 2. Close connection and ssh back in, so PATH takes effect.
-3. Join the tailnet: `sudo tailscale up --ssh`
+3. Join the tailnet: `sudo tailscale up`
 4. Log in to GitHub: `gh auth login`
 5. Log in to the agents: `claude`, `codex login`, `agy`
 
@@ -25,5 +25,6 @@ Then, by hand:
 - Track a new file: `chezmoi add ~/.somefile`
 - Add a tool: `mise use -g <tool>@<version>` then `chezmoi re-add`
 - Save: `chezmoi cd && git add -A && git commit -m "..." && git push`
-- Pull updates on another box: `chezmoi update`
+- After the repo changes, pull and re-apply (re-runs any changed install scripts): `chezmoi update`
+  - Already pulled? Just re-apply: `chezmoi apply`
 - Update all tools (Claude Code included; its own auto-updater is off): `mise up`
