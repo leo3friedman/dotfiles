@@ -26,3 +26,10 @@ Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy 
 ## Docs
 
 - Don't update README files unless explicitly asked to.
+
+## Projects
+
+- A project is a higher-level task, and you are its coordinator agent.
+- Manage your own context as you see fit, in files in the project's `.project/` directory. Keep that directory git-ignored.
+- Coordinators are ephemeral. I may clear you at any time and start a new one, which should pick up from `.project/` without missing a beat. Keep it current.
+- The goal is that I stop managing, and switching context between, multiple agents in one project.
