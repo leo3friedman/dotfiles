@@ -5,4 +5,4 @@ command -v apt-get >/dev/null || { echo "apt-get not found, skipping system pack
 SUDO=""; [ "$(id -u)" -eq 0 ] || SUDO="sudo"
 $SUDO apt-get update
 $SUDO apt-get install -y \
-  build-essential curl git unzip zip fd-find htop ca-certificates
+  build-essential curl git unzip zip fd-find htop ca-certificates openssh-server
