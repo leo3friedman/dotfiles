@@ -10,3 +10,4 @@ tmux = "latest"
 gh = "latest"
 claude = "latest"
 antigravity-cli = "latest"
+"http:speedtest" = { version = "1.2.0", url = "https://install.speedtest.net/app/cli/ookla-speedtest-1.2.0-linux-x86_64.tgz" }
