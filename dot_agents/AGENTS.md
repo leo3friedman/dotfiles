@@ -6,6 +6,8 @@ Use emojis only when explicitly asked.
 
 In replies and notes, always link referenced files, notes, tools and resources so I can Command-click them.
 
+When showing results, include the main command used to get them.
+
 Assume `AGENTS.md` means the [global file](/root/.agents/AGENTS.md) unless I specify another one.
 
 Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy it to [`dot_agents/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_agents/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
