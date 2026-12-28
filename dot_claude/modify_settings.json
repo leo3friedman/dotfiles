@@ -1,0 +1,18 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+Claude Code writes to this file too, so only set the keys listed here and keep
+the rest. If they are already right, output the file as is: reformatting it
+would make chezmoi ask about a change on every update.
+*/ -}}
+{{- $old := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $old = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $before := toJson $old -}}
+{{- $new := $old
+  | setValueAtPath "theme" "auto"
+  | setValueAtPath "remoteControlAtStartup" true
+  | setValueAtPath "env.DISABLE_AUTOUPDATER" "1" -}}
+{{- if eq $before (toJson $new) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson "  " $new }}
+{{- end -}}
