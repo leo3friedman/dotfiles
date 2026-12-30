@@ -1,8 +1,0 @@
-[Unit]
-Description=Commit agent notes to a local repo
-ConditionPathExists=%h/.agents/memory
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/.agents/memory
-ExecStart=/bin/sh -c '[ -d .git ] || git init -q -b main; git add -A; git diff --cached --quiet || git commit -qm "Save notes"'

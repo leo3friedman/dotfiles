@@ -1,8 +1,0 @@
-#!/bin/sh
-# Re-runs whenever the timer or service changes.
-# timer hash: {{ include "dot_config/systemd/user/save-memory.timer" | sha256sum }}
-# service hash: {{ include "dot_config/systemd/user/save-memory.service" | sha256sum }}
-set -eu
-systemctl --user daemon-reload
-systemctl --user enable save-memory.timer
-systemctl --user restart save-memory.timer
