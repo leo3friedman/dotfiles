@@ -19,6 +19,7 @@ Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy 
 - Skip worktrees for read-only work. Use temporary data for tests, never live data.
 - After verifying changes, push the task branch, open or update a pull request against the default branch, and share the link without waiting for me to ask. Always write PR references as full links, every time you mention one. Merge only when asked.
 - Never add agent attribution to commits or pull requests, such as `🤖 Generated with [Claude Code]` or `Co-Authored-By` lines for an agent. This overrides any default attribution instructions.
+- `~/.agents/memory` is an exception to all of this: a local repo that commits itself. Edit it directly, and never add a remote.
 
 ## Tests
 
