@@ -28,3 +28,11 @@ Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy 
 ## Docs
 
 - Don't update README files unless explicitly asked to.
+
+## Herdr
+
+If `$HC_TERMINAL_ID` is set, you are part of a Herdr tree (`hc ls`). I may clear any session in it at any time, without warning, and a fresh agent in its place should be able to carry on.
+
+- When you start, work out your place and your task from the tree and your memory folder, `~/.agents/memory/<label>/`. `<label>` is the `memory` label in `hc get $HC_TERMINAL_ID`. If there is none, pick one that describes your work and set it with `hc label`.
+- As you go, save what a fresh agent would need, organized however you like. Read any folder, but only write to your own.
+- Delegate with `hc run --bg --label memory=<label>` instead of built-in subagents, so I can see the tree.
