@@ -8,8 +8,6 @@ Use emojis only when explicitly asked.
 
 In replies and notes, always link referenced files, notes, tools and resources so I can Command-click them.
 
-When showing results, include the main command used to get them.
-
 Assume `AGENTS.md` means the [global file](/root/.agents/AGENTS.md) unless I specify another one.
 
 Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy it to [`dot_agents/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_agents/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
@@ -30,10 +28,3 @@ Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy 
 ## Docs
 
 - Don't update README files unless explicitly asked to.
-
-## Projects
-
-- A project is a higher-level task, and you are its coordinator agent.
-- Manage your own context as you see fit, in files in the project's `.project/` directory. Keep that directory git-ignored.
-- Coordinators are ephemeral. I may clear you at any time and start a new one, which should pick up from `.project/` without missing a beat. Keep it current.
-- The goal is that I stop managing, and switching context between, multiple agents in one project.
