@@ -1,7 +1,0 @@
-{
-  "theme": "auto",
-  "remoteControlAtStartup": true,
-  "env": {
-    "DISABLE_AUTOUPDATER": "1"
-  }
-}

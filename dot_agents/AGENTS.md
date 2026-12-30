@@ -2,9 +2,13 @@ Use as few words as possible while still being helpful. Leave optional details f
 
 Keep notes concise. Cut filler and use only formatting that improves clarity.
 
+Start with the simplest, most readable solution that works. Add things like caching, hardening, options or abstractions later, only when there is a real need.
+
 Use emojis only when explicitly asked.
 
 In replies and notes, always link referenced files, notes, tools and resources so I can Command-click them.
+
+When showing results, include the main command used to get them.
 
 Assume `AGENTS.md` means the [global file](/root/.agents/AGENTS.md) unless I specify another one.
 
