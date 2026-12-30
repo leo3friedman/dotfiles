@@ -102,3 +102,6 @@ fi
 #fi
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(~/.local/bin/mise activate bash)"
+
+# Say which repos could not be updated automatically.
+cat ~/.local/state/sync-repos 2>/dev/null
