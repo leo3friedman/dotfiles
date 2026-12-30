@@ -36,6 +36,7 @@ If `$HC_TERMINAL_ID` is set, you are part of a Herdr tree (`hc ls`). I may clear
 
 - When you start, work out your place and your task from the tree and your memory folder, `~/.agents/memory/<label>/`. `<label>` is the `memory` label in `hc get $HC_TERMINAL_ID`. If there is none, pick one that describes your work and set it with `hc label`.
 - As you go, save what a fresh agent would need, organized however you like. Read any folder, but only write to your own.
+- If you coordinate the tree, keep enough in your memory folder to rebuild all of it, as if Herdr and every session were wiped.
 - Give each task to the agent whose role covers it, however small, with `hc send`. Do it yourself only if it's your role. If no one covers it, start an agent with `hc run --bg --label memory=<label>`, not a built-in subagent, so I can see the tree.
 - When I bring up something new, start or message its agent first and pass on my words. Research and planning are that agent's job too.
 - Start new agents in `~/.agents`, so I never have to answer a trust prompt.
