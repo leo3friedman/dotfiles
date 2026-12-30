@@ -1,36 +1,10 @@
 #!/bin/sh
-# Fast-forward the main checkouts in ~ and the dotfiles to GitHub, then apply
-# the dotfiles. Never touches local work, other branches or worktrees. Whatever
-# needs a person goes in the report, which every new shell prints.
-export GIT_TERMINAL_PROMPT=0
-dotfiles="$HOME/.local/share/chezmoi"
-report="$HOME/.local/state/sync-repos"
-
-sync() { # prints why the repo in this folder can't be updated
-  git remote get-url origin >/dev/null 2>&1 || return
-  git fetch -q origin || { echo "fetch failed"; return; }
-  main=$(git symbolic-ref -q --short refs/remotes/origin/HEAD) || { echo "default branch unknown"; return; }
-  git merge-base --is-ancestor "$main" HEAD 2>/dev/null && return
-  if [ "origin/$(git branch --show-current)" != "$main" ]; then
-    echo "behind, on another branch"
-  elif [ -n "$(git status --porcelain)" ]; then
-    echo "behind, uncommitted changes"
-  else
-    git merge -q --ff-only "$main" >&2 || echo "behind, can't fast-forward"
-  fi
-}
-
-apply() { # without a terminal, chezmoi leaves files that were edited here alone
-  chezmoi apply --no-tty --keep-going --exclude=scripts </dev/null >&2
-  chezmoi status | sed 's/^/not applied: /'
-}
-
-mkdir -p "${report%/*}"
-for dir in "$HOME"/* "$dotfiles"; do
-  [ -d "$dir/.git" ] && cd "$dir" || continue # in a worktree, .git is a file
-  problem=$(sync)
-  [ "$dir" = "$dotfiles" ] && [ -z "$problem" ] && problem=$(apply)
-  [ -z "$problem" ] || echo "$problem" | sed "s|^|sync-repos: ${dir##*/}: |"
-done >"$report.new"
-mv "$report.new" "$report"
-cat "$report"
+# Pull the main checkouts in ~ and the dotfiles, then apply the dotfiles.
+# Git and chezmoi refuse to overwrite local work; that makes this exit with 1.
+status=0
+for git_dir in ~/*/.git/ ~/.local/share/chezmoi/.git/; do
+  cd "$git_dir/.." || continue
+  [ -z "$(git remote)" ] || git pull -q --ff-only || { echo "not pulled: $PWD"; status=1; }
+done
+chezmoi apply --no-tty --keep-going --exclude=scripts </dev/null || status=1
+exit $status
