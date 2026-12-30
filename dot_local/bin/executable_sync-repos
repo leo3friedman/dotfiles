@@ -1,0 +1,10 @@
+#!/bin/sh
+# Pull the main checkouts in ~ and the dotfiles, then apply the dotfiles.
+# Git and chezmoi refuse to overwrite local work; that makes this exit with 1.
+status=0
+for git_dir in ~/*/.git/ ~/.local/share/chezmoi/.git/; do
+  cd "$git_dir/.." || continue
+  [ -z "$(git remote)" ] || git pull -q --ff-only || { echo "not pulled: $PWD"; status=1; }
+done
+chezmoi apply --no-tty --keep-going --exclude=scripts </dev/null || status=1
+exit $status
