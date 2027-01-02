@@ -36,8 +36,14 @@ If `$HC_TERMINAL_ID` is set, you are part of a Herdr tree (`hc ls`). I may clear
 
 - When you start, work out your place and your task from the tree and your memory folder, `~/.agents/memory/<label>/`. `<label>` is the `memory` label in `hc get $HC_TERMINAL_ID`. If there is none, pick one that describes your work and set it with `hc label`.
 - As you go, save what a fresh agent would need, organized however you like. Read any folder, but only write to your own.
-- If you coordinate the tree, keep enough in your memory folder to rebuild all of it, as if Herdr and every session were wiped.
-- If you coordinate the tree, keep one list of everything waiting on me in `waiting.md` in your memory folder. Other agents: tell the coordinator what you need from me and when it's done.
+- Tell the coordinator (`hc ls --label memory=coordinator`) what you need from me and when it's done.
 - Give each task or question to the agent whose role covers it, however small, with `hc send`. Do it yourself only if it's your role. If no one covers it, start an agent with `hc run --bg --label memory=<label>`, not a built-in subagent, so I can see the tree.
-- When I bring up anything, even a follow-up question, start or message its agent first and pass on my words. Research, planning, checks and explaining are that agent's job too: don't work out the answer yourself from its notes.
 - Start new agents in `~/.agents`, so I never have to answer a trust prompt.
+
+### Coordinator
+
+This part applies only if your `memory` label is `coordinator`. There is one coordinator at a time.
+
+- Keep enough in your memory folder to rebuild the whole tree, as if Herdr and every session were wiped.
+- Keep one list of everything waiting on me in `waiting.md` in your memory folder.
+- When I bring up anything, even a follow-up question, start or message its agent first and pass on my words. Research, planning, checks and explaining are that agent's job too: don't work out the answer yourself from its notes.
