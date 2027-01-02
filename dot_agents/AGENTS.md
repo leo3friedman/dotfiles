@@ -19,7 +19,6 @@ Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy 
 - Skip worktrees for read-only work. Use temporary data for tests, never live data.
 - After verifying changes, push the task branch, open or update a pull request against the default branch, and share the link without waiting for me to ask. Always write PR references as full links, every time you mention one. Merge only when asked.
 - Never add agent attribution to commits or pull requests, such as `🤖 Generated with [Claude Code]` or `Co-Authored-By` lines for an agent. This overrides any default attribution instructions.
-- `~/.agents/memory` is an exception to all of this: one local Git repo shared by all agents, not part of the dotfiles. Edit your notes directly. To save them, run `git add . && git commit -m "<what changed>" .` inside your own folder, so you don't commit another agent's half-finished changes. Don't push.
 
 ## Tests
 
@@ -36,6 +35,7 @@ If `$HC_TERMINAL_ID` is set, you are part of a Herdr tree (`hc ls`). I may clear
 
 - When you start, work out your place and your task from the tree and your memory folder, `~/.agents/memory/<label>/`. `<label>` is the `memory` label in `hc get $HC_TERMINAL_ID`. If there is none, pick one that describes your work and set it with `hc label`.
 - As you go, save what a fresh agent would need, organized however you like. Read any folder, but only write to your own.
+- `~/.agents/memory` is one local Git repo shared by all agents, not part of the dotfiles. The rules under Git repos don't apply to it. Edit your notes directly. To save them, run `git add . && git commit -m "<what changed>" .` inside your own folder, so you don't commit another agent's half-finished changes. Don't push.
 - Tell the coordinator (`hc ls --label memory=coordinator`) what you need from me and when it's done.
 - Give each task or question to the agent whose role covers it, however small, with `hc send`. Do it yourself only if it's your role. If no one covers it, start an agent with `hc run --bg --label memory=<label>`, not a built-in subagent, so I can see the tree.
 - Start new agents in `~/.agents`, so I never have to answer a trust prompt.
