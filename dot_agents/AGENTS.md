@@ -10,12 +10,12 @@ In replies and notes, always link referenced files, notes, tools and resources s
 
 Assume `AGENTS.md` means the [global file](/root/.agents/AGENTS.md) unless I specify another one.
 
-Edit the [global file](/root/.agents/AGENTS.md) first. After every change, copy it to [`dot_agents/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_agents/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
+Change it and my other dotfiles only through a pull request, never the live files: edit [`dot_agents/AGENTS.md`](https://github.com/leo3friedman/dotfiles/blob/main/dot_agents/AGENTS.md) in a [dotfiles](https://github.com/leo3friedman/dotfiles) worktree, push the branch, and open or update a pull request.
 
 ## Git repos
 
 - For agentic development in a git repo, use git worktrees. First run `git worktree list`. Create a separate worktree and branch from the default branch for each independent task; reuse your own worktree when continuing the same task.
-- Keep worktrees outside the main checkout (e.g. `../<repo>.worktrees/<branch>`). Work only in your own worktree. Leave the main checkout and other agents' worktrees alone unless asked to integrate changes.
+- Keep worktrees outside the main checkout (e.g. `../<repo>.worktrees/<branch>`). Work only in your own worktree. Leave the main checkout and other agents' worktrees alone unless asked to integrate changes. Once its pull request is merged, delete your worktree and its branch, unless it has uncommitted or unpushed work.
 - Skip worktrees for read-only work. Use temporary data for tests, never live data.
 - After verifying changes, push the task branch, open or update a pull request against the default branch, and share the link without waiting for me to ask. Always write PR references as full links, every time you mention one. Merge only when asked.
 - Never add agent attribution to commits or pull requests, such as `🤖 Generated with [Claude Code]` or `Co-Authored-By` lines for an agent. This overrides any default attribution instructions.
